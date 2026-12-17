@@ -14,9 +14,16 @@ Designed to cost the same as—or less than—a standard off-the-shelf tracker w
 | :---: | :---: | :---: |
 | ![Schematic](images/schematic.PNG) | ![Overview front](images/front.PNG) | ![Overview back](images/back.PNG) |
 
+## Project Status & Software Scope
+
+> **Current Stage — Hardware Prototype & Mock Firmware Only:** No companion mobile app or backend server has been developed yet.
+
+* **Mock / Bring-Up Firmware:** At this stage, the board is running standalone mock test firmware over USB Serial to verify the power rails, I2C sensors (`LSM6DS3TR-C` and `BMP580`), GPS NMEA output (`ATGM336H`), and 4G LTE modem AT communication (`A7670E`).
+* **Companion App & Backend (Planned Concept):** The mobile app, live tracking server, SOS alert dispatch, and Wi-Fi recovery features described below represent the **intended software architecture and future roadmap**, to be implemented later once hardware validation is complete.
+
 ## Use Cases & How It Works
 
-This hardware is engineered as a pocketable **personal safety and emergency response device** backed by a custom server and companion app:
+This hardware is engineered as a pocketable **personal safety and emergency response device** intended to be backed by a custom server and companion app:
 
 * **Standalone 4G Tracking (No Phone Required):** Connects directly to mobile networks via an onboard Nano SIM (`U4`) and LTE Cat-1 modem (`U3`), continuously reporting real-time GPS coordinates (`U6`) to the server and mobile app even if the user doesn't have their phone.
 * **Fall & Elevation / Stair Detection:** Combines the 6-axis IMU (`LSM6DS3TR-C`) and digital barometer (`BMP580`) to detect sudden falls, impacts, or vertical movement (such as going up or down flights of stairs inside a building).
@@ -24,7 +31,7 @@ This hardware is engineered as a pocketable **personal safety and emergency resp
 * **Long-Range Wi-Fi Recovery Mode (Instead of Bluetooth):** Unlike standard trackers that rely on short-range Bluetooth, this device uses the ESP32's **Wi-Fi** for local recovery. If the tracker loses cellular signal (e.g., in a basement, garage, or dead zone), family members can travel to the last known GPS location and connect directly to the tracker over Wi-Fi through the app—giving much greater range than Bluetooth—to immediately download its buffered telemetry and pinpoint the device.
 * **Ultra-Affordable Design:** Built from widely available, low-cost SMD components to keep BOM and fabrication costs at or below typical single-purpose commercial trackers.
 
-### Typical Operational Workflow
+### Typical Operational Workflow (Target Implementation)
 
 1. **Deployment & Setup:** Insert a data-enabled Nano SIM into `U4`, connect external 4G (`RF2`) and active GPS (`RF1`) IPEX antennas, plug in a 2S LiPo battery (`7.4V–8.4V`) at `CN1`, and configure emergency contacts via the companion app.
 2. **Low-Power Standby:** When stationary, the ESP32 shuts down the GPS (`IO32`) and 4G modem (`IO4`), entering deep sleep to maximize battery life.
@@ -110,6 +117,6 @@ This hardware is engineered as a pocketable **personal safety and emergency resp
 ## Programming & Hardware Bring-Up Notes
 
 * **Flashing Firmware:** Hold `KEY2` (`IO0`), press and release `KEY1` (`EN`), then release `KEY2` to put the ESP32 into UART download mode via USB-C (`CH340E`).
-* **I2C Addresses:** `LSM6DS3TR-C` (`SA0` tied to `GND`) = `0x6A`; `BMP580` (`SDO` tied to `GND`) = `0x76`.
+* **I2C Addresses:** `LSM6DS3TR-C` (`SA0` tied to `GND`) = `0x6A`; `BMP580` (`SDO` tied to `GND`) = `0x46`.
 * **4G Modem Power Sequencing:** Keep `IO17` (`UART2_TX`) set `LOW` or high-impedance while the A7670E is powered off to avoid back-feeding `RXD`. Pulse `IO4` (`PWRKEY`) `HIGH` for ~1.5 seconds to boot the modem, then poll `digitalRead(34) == LOW` to confirm boot completion.
 * **Power Supply Testing:** Because the A7670E can draw brief 2A transmit spikes, power the board via a $\ge 2\text{A}$ USB-C source or a 2S LiPo pack during cellular registration tests.
