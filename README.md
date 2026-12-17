@@ -18,7 +18,7 @@ Designed to cost the same as—or less than—a standard off-the-shelf tracker w
 
 > **Current Stage — Hardware Prototype & Mock Firmware Only:** No companion mobile app or backend server has been developed yet.
 
-* **Mock / Bring-Up Firmware:** At this stage, the board is running standalone mock test firmware over USB Serial to verify the power rails, I2C sensors (`LSM6DS3TR-C` and `BMP580`), GPS NMEA output (`ATGM336H`), and 4G LTE modem AT communication (`A7670E`).
+* **Mock / Bring-Up Firmware:** At this stage, the board would be running standalone mock test firmware over USB Serial to verify the power rails, I2C sensors (`LSM6DS3TR-C` and `BMP580`), GPS NMEA output (`ATGM336H`), and 4G LTE modem AT communication (`A7670E`).
 * **Companion App & Backend (Planned Concept):** The mobile app, live tracking server, SOS alert dispatch, and Wi-Fi recovery features described below represent the **intended software architecture and future roadmap**, to be implemented later once hardware validation is complete.
 
 ## Use Cases & How It Works
