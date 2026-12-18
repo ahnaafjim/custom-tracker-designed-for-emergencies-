@@ -1,8 +1,8 @@
-# Custom 4G/GPS/IMU Emergency Tracker
+# Custom 4G/GPS/IMU/BARO Emergency Tracker
 
-A compact (`34 × 47 mm`), low-cost, standalone **personal emergency and telemetry tracker** built around an **ESP32-WROOM-32E**, an **A7670E-FASE 4G LTE Cat-1** cellular modem, an **ATGM336H-5N31** GNSS/GPS receiver, a **6-axis IMU**, and a **high-precision barometer**.
+A compact (`34 × 47 mm`), low-cost, **personal emergency and telemetry tracker** built around a **ESP32-WROOM-32E**, **A7670E-FASE 4G LTE Cat-1** cellular modem, **ATGM336H-5N31** GNSS/GPS receiver, a **6-axis IMU**, and lastly a **BMP580 barometer**.
 
-Designed to cost the same as—or less than—a standard off-the-shelf tracker while packing far more functionality, this device works completely independently of a smartphone as long as its Nano SIM has cellular coverage, streaming live data to a custom backend server and companion mobile app.
+Designed to cost the same as or less than a standard tracker you can buy from the market while packing far more functionality, this device works without a phone(after being set up) as long as its Nano SIM has cellular coverage, streaming live data to a custom backend server and companion mobile app.(not developed yet but that's the idea in the future)
 
 ## Project Gallery
 
@@ -16,33 +16,33 @@ Designed to cost the same as—or less than—a standard off-the-shelf tracker w
 
 ## Project Status & Software Scope
 
-> **Current Stage — Hardware Prototype & Mock Firmware Only:** No companion mobile app or backend server has been developed yet.
+> **Current Stage — Hardware Prototype & test Firmware Only:** No companion mobile app or backend server has been developed yet.
 
-* **Mock / Bring-Up Firmware:** At this stage, the board would be running standalone mock test firmware over USB Serial to verify the power rails, I2C sensors (`LSM6DS3TR-C` and `BMP580`), GPS NMEA output (`ATGM336H`), and 4G LTE modem AT communication (`A7670E`).
-* **Companion App & Backend (Planned Concept):** The mobile app, live tracking server, SOS alert dispatch, and Wi-Fi recovery features described below represent the **intended software architecture and future roadmap**, to be implemented later once hardware validation is complete.
+* **Mock / Bring-Up Firmware:** At this stage, the board would be running standalone test firmware over USB Serial to verify the power rails, I2C sensors (`LSM6DS3TR-C` and `BMP580`), GPS NMEA output (`ATGM336H`), and 4G LTE modem AT communication (`A7670E`).
+* **Companion App & Backend (Planned Concept):** The mobile app, live tracking server, SOS alert dispatch, and Wi-Fi recovery features described below represent the **intended software architecture and future roadmap**, to be integrated later once the hardware and idea is confirmed to work.
 
 ## Use Cases & How It Works
 
-This hardware is engineered as a pocketable **personal safety and emergency response device** intended to be backed by a custom server and companion app:
+This hardware is engineered as a small **personal safety and emergency response device** intended to be backed by a custom server and companion app:
 
-* **Standalone 4G Tracking (No Phone Required):** Connects directly to mobile networks via an onboard Nano SIM (`U4`) and LTE Cat-1 modem (`U3`), continuously reporting real-time GPS coordinates (`U6`) to the server and mobile app even if the user doesn't have their phone.
-* **Fall & Elevation / Stair Detection:** Combines the 6-axis IMU (`LSM6DS3TR-C`) and digital barometer (`BMP580`) to detect sudden falls, impacts, or vertical movement (such as going up or down flights of stairs inside a building).
-* **Emergency SOS Button:** Features a programmable emergency trigger so that in a critical situation (such as abduction or medical distress), pressing the button immediately dispatches high-priority alerts and live location updates to emergency contacts configured in the companion app.
-* **Long-Range Wi-Fi Recovery Mode (Instead of Bluetooth):** Unlike standard trackers that rely on short-range Bluetooth, this device uses the ESP32's **Wi-Fi** for local recovery. If the tracker loses cellular signal (e.g., in a basement, garage, or dead zone), family members can travel to the last known GPS location and connect directly to the tracker over Wi-Fi through the app—giving much greater range than Bluetooth—to immediately download its buffered telemetry and pinpoint the device.
+* **Standalone 4G Tracking (No Phone Required):** Connects directly to mobile networks via an onboard Nano SIM (`U4`) and LTE Cat-1 modem (`U3`), periodically sending real-time GPS coordinates (`U6`) to the server and mobile app even if the user doesn't have their phone.
+* **Fall & Elevation / Stair Detection:** Combines the IMU (`LSM6DS3TR-C`) and barometer (`BMP580`) to detect sudden falls, impacts, or vertical movement (such as going up a flight of stairs inside a building).
+* **Emergency SOS Button:** It's got a programmable emergency switch which can be triggered in a critical situation (such as abduction or medical distress), pressing the button immediately sends an alerts and live location updates and acceleration data to emergency contacts programmed in the companion app.
+* **Long-Range Wi-Fi Recovery Mode (Instead of Bluetooth):** Unlike standard trackers some of which short-range Bluetooth for locally detecting the device, this device uses the ESP32's Wi-Fi for local recovery. If the tracker loses cellular signal (e.g. in a basement, garage, dead zone or some mountain), family members can travel to the last known GPS coordinates and connect directly to the tracker over Wi-Fi through the app giving much greater range than Bluetooth to immediately download its buffered telemetry and pinpoint the device.
 * **Ultra-Affordable Design:** Built from widely available, low-cost SMD components to keep BOM and fabrication costs at or below typical single-purpose commercial trackers.
 
-### Typical Operational Workflow (Target Implementation)
+### Typical Operational Workflow (What Iam targetting at this stage)
 
-1. **Deployment & Setup:** Insert a data-enabled Nano SIM into `U4`, connect external 4G (`RF2`) and active GPS (`RF1`) IPEX antennas, plug in a 2S LiPo battery (`7.4V–8.4V`) at `CN1`, and configure emergency contacts via the companion app.
-2. **Low-Power Standby:** When stationary, the ESP32 shuts down the GPS (`IO32`) and 4G modem (`IO4`), entering deep sleep to maximize battery life.
-3. **Event / Emergency Wake-Up:** A fall or sudden motion (`LSM6DS3TR-C` on RTC pins `IO25`/`IO33`), an elevation change (`BMP580` on `IO13`), or an SOS button press wakes the ESP32 immediately.
-4. **Telemetry & 4G Uplink:** The ESP32 acquires a 3D GPS fix (`ATGM336H`), reads IMU/barometer data over I2C, boots the `A7670E` via `IO4` (`PWRKEY`), and pushes the payload and emergency alerts to the server over 4G LTE.
-5. **Offline Wi-Fi Fallback:** If cellular coverage is unavailable, the tracker logs its latest sensor/location data and enables its local Wi-Fi recovery hotspot so responders or family members at the last known location can connect via the app and retrieve all data.
+1. **Deployment & Setup:** Insert a data-enabled Nano SIM into `U4`, connect external 4G (`RF2`) and active GPS (`RF1`) IPEX antennas, plug in a 2S LiPo battery (`7.4V–8.4V`) at `CN1` later on i'll make sure the mobile app will be able to configure emergency contacts.
+3. **Low-Power Standby:** When not in use, the ESP32 shuts down the GPS (`IO32`) and 4G modem (`IO4`), entering deep sleep to maximize battery life.
+4. **Event / Emergency Wake-Up:** A fall or sudden motion (`LSM6DS3TR-C` on RTC pins `IO25`/`IO33`), an elevation change (`BMP580` on `IO13`), or an SOS button press wakes the ESP32 immediately.
+5. **Telemetry & 4G Uplink:** The ESP32 acquires a 3D GPS fix (`ATGM336H`), reads IMU/barometer data over I2C, boots the `A7670E` via `IO4` (`PWRKEY`), and pushes the payload and emergency alerts to the server over 4G LTE.
+6. **Offline Wi-Fi Fallback:** If cellular coverage is unavailable, the tracker logs its latest sensor/location data and enables its local Wi-Fi recovery hotspot so responders or family members at the last known location can connect via the app and retrieve all data.
 
 ## Key Features
 
 * **Microcontroller:** `ESP32-WROOM-32E (4MB)` with onboard Wi-Fi/BLE and manual USB-C programming (`CH340E` + `KEY1`/`KEY2` reset/boot buttons).
-* **4G Cellular Connectivity:** `SIMCom A7670E-FASE` (LTE Cat-1, 1.8V logic) paired with a push-pull Nano SIM slot (`TL6P H1.35`), full 1.8V $\leftrightarrow$ 3.3V hardware level shifting, and an IPEX/U.FL connector (`RF2`) with a $\pi$-matching network.
+* **4G Cellular Connectivity:** `SIMCom A7670E-FASE` (LTE Cat-1, 1.8V logic) paired with a push-pull Nano SIM slot (`TL6P H1.35`), full 1.8V $\leftrightarrow$ 3.3V hardware level shifting, and an IPEX/U.FL connector (`RF2`) with a $\pi$-matching network(hopefully lol).
 * **GNSS / GPS:** `ATGM336H-5N31` with an active antenna bias-tee (`100pF` / `33nH` / `10Ω`) feeding an IPEX/U.FL connector (`RF1`) and a dedicated `1PPS` lock LED.
 * **Onboard Telemetry Sensors:**
   * `LSM6DS3TR-C` — 6-Axis IMU (accelerometer + gyroscope) with hardware interrupts routed to ESP32 RTC GPIOs for deep-sleep motion and fall wake-up.
