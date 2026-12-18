@@ -65,7 +65,7 @@ This hardware is engineered as a small **personal safety and emergency response 
 | **U9** | `B0520W` | Schottky Diode (UART0 Level Shift) | SOD-123 |
 | **U10** | `TPS54302DDCR` | 4.5V–28V, 3A Synchronous Buck Converter | SOT-23-6 |
 | **U12** | `CYA0630-6.8UH` | 6.8µH Power Inductor | SMD |
-| **Q1–Q4, Q6** | `AO3400A` | Low-$V_{GS(th)}$ N-Channel MOSFET (~0.8V threshold) | SOT-23-3 |
+| **Q1–Q4, Q6** | `AO3400A` | N-Channel MOSFET (~0.8V threshold) | SOT-23-3 |
 | **D1, D2** | `SS34` | 3A Schottky Power OR-ing Diodes | SMA |
 | **USB1** | `USBC1-AF-046` | 16-Pin USB Type-C Receptacle | SMD |
 | **CN1** | `B2B-XH-A (LF)(SN)` | 2-Pin JST-XH 2S LiPo Battery Header | Through-Hole |
